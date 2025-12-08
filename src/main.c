@@ -269,7 +269,7 @@ void orientation_updated(void)
                              sizeof(current_orientation));
     if (err)
     {
-        LOG_ERR("bt_gatt_notify failed (err %d)\n", err);
+        LOG_WRN("bt_gatt_notify failed (err %d), enable notifications\n", err);
     }
 }
 
