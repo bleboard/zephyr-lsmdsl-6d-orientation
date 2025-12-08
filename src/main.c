@@ -87,6 +87,13 @@ static ssize_t read(struct bt_conn *conn,
                              value, sizeof(*value));
 }
 
+static void ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value)
+{
+    ARG_UNUSED(attr);
+    bool notify_enabled = (value == BT_GATT_CCC_NOTIFY);
+    LOG_INF("Notify %s.\n", (notify_enabled ? "enabled" : "disabled"));
+}
+
 static const char *orientation_to_str(enum orientation_state o)
 {
     switch (o)
@@ -253,13 +260,6 @@ static void imu_orientation_work_handler(struct k_work *work)
 
     /* Signal the thread that orientation changed */
     k_sem_give(&orient_sem);
-}
-
-static void ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value)
-{
-    ARG_UNUSED(attr);
-    bool notify_enabled = (value == BT_GATT_CCC_NOTIFY);
-    LOG_INF("Notify %s.\n", (notify_enabled ? "enabled" : "disabled"));
 }
 
 void orientation_updated(void)
