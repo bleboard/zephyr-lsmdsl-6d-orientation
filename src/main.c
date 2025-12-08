@@ -94,6 +94,17 @@ static void ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value)
     LOG_INF("Notify %s.\n", (notify_enabled ? "enabled" : "disabled"));
 }
 
+void orientation_updated(void)
+{
+    int err = bt_gatt_notify(NULL, &custom_svc.attrs[1],
+                             &current_orientation,
+                             sizeof(current_orientation));
+    if (err)
+    {
+        LOG_WRN("bt_gatt_notify failed (err %d), enable notifications\n", err);
+    }
+}
+
 static const char *orientation_to_str(enum orientation_state o)
 {
     switch (o)
@@ -260,17 +271,6 @@ static void imu_orientation_work_handler(struct k_work *work)
 
     /* Signal the thread that orientation changed */
     k_sem_give(&orient_sem);
-}
-
-void orientation_updated(void)
-{
-    int err = bt_gatt_notify(NULL, &custom_svc.attrs[1],
-                             &current_orientation,
-                             sizeof(current_orientation));
-    if (err)
-    {
-        LOG_WRN("bt_gatt_notify failed (err %d), enable notifications\n", err);
-    }
 }
 
 int main(void)
