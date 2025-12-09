@@ -96,7 +96,7 @@ static void ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value)
 
 void orientation_updated(void)
 {
-    int err = bt_gatt_notify(NULL, &custom_svc.attrs[1],
+    int err = bt_gatt_notify(NULL, &custom_svc.attrs[2],
                              &current_orientation,
                              sizeof(current_orientation));
     if (err)
